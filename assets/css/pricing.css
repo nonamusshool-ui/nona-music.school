@@ -1,0 +1,19 @@
+.rate-notice {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  background: #fff6cc;
+  color: var(--ink);
+  border-radius: 16px;
+  line-height: 1.55;
+}
+[data-rate] { font-weight: inherit; }
+.package-card > p:not(.package-count) { margin-bottom: 8px; }
+.package-card small { color: var(--green); font-weight: 700; margin-bottom: 18px; }
+@media (max-width: 560px) {
+  .rate-notice strong { display: block; }
+  .special-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .special-grid article { padding: 14px 10px; }
+  .special-grid strong { font-size: 1.45rem; }
+  .special-grid article:first-child { grid-column: 1 / -1; }
+  .package-card a { min-height: 44px; }
+}
