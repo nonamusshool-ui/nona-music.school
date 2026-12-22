@@ -1,64 +1,27 @@
 <!doctype html>
-<html lang="uk" data-required-role="student">
+<html lang="uk">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#17543c" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Кабінет учня | НОНА Music School</title>
-    <link rel="icon" href="../assets/favicon.png" type="image/png" />
-    <link rel="stylesheet" href="../assets/css/cabinet.css?v=12" />
-    <script type="module" src="../assets/js/dashboard.js?v=18"></script>
+    <meta name="referrer" content="no-referrer" />
+    <title>Доступ до кабінетів припинено | НОНА Music School</title>
+    <link rel="stylesheet" href="/styles.css?v=8" />
+    <style>
+      body { min-height: 100svh; display: grid; place-items: center; background: var(--lime); }
+      main { width: min(92%, 640px); padding: clamp(24px, 5vw, 60px); background: white; border-radius: 28px; }
+      main h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.04em; margin: 24px 0; }
+      main p { margin-bottom: 24px; }
+      main p a { color: var(--green); text-decoration: underline; display: inline-block; padding: 10px 0; }
+    </style>
   </head>
-  <body class="cabinet-page">
-    <a class="skip-link" href="#main">Перейти до змісту</a>
-    <div class="cabinet-check" id="cabinet-loading" role="status" aria-live="polite"><div class="cabinet-check-inner"><h1>Перевіряємо доступ…</h1><p>Завантажуємо ваш кабінет.</p></div></div>
-    <div class="cabinet-check" id="cabinet-problem" hidden><div class="cabinet-check-inner"><h1>Не вдалося перевірити доступ</h1><p>Перевірте з’єднання й спробуйте ще раз.</p><button class="button" id="cabinet-retry" type="button">Спробувати ще раз</button></div></div>
-    <div id="private-content" hidden>
-      <header class="cabinet-header">
-        <div class="shell cabinet-header-inner">
-          <a class="brand" href="../" aria-label="НОНА Music School — на головну"><span class="brand-mark">Н<span>О</span>НА.</span><span class="brand-caption">MUSIC SCHOOL</span></a>
-          <div class="cabinet-header-actions"><div class="account-id"><span class="avatar" data-user-initial aria-hidden="true"></span><span class="account-name" data-user-name></span></div><button class="button button-quiet" id="sign-out" type="button">Вийти</button></div>
-        </div>
-      </header>
-      <main class="shell cabinet-main" id="main">
-        <section class="welcome-card" aria-labelledby="welcome-title"><p class="eyebrow">КАБІНЕТ УЧНЯ</p><h1 id="welcome-title">Привіт, <span data-user-name></span> 👋</h1><p>Ваші уроки, викладач і пакет занять в одному місці.</p></section>
-        <div class="section-heading"><h2>Моє навчання</h2><p>Уся важлива інформація в одному місці.</p></div>
-        <div class="dashboard-grid">
-          <section class="dashboard-card" aria-labelledby="next-lesson-title"><div class="card-title-row"><div><p class="eyebrow">РОЗКЛАД</p><h3 id="next-lesson-title">Наступний урок</h3></div><span class="icon-tile" aria-hidden="true">♫</span></div><div id="student-next" class="cabinet-data" aria-live="polite">Завантажуємо…</div></section>
-          <section class="dashboard-card" aria-labelledby="package-title"><div class="card-title-row"><div><p class="eyebrow">ЗАНЯТТЯ</p><h3 id="package-title">Мій пакет</h3></div><span class="icon-tile" aria-hidden="true">◌</span></div><div id="student-package" class="cabinet-data" aria-live="polite">Завантажуємо…</div></section>
-          <section class="dashboard-card" aria-labelledby="teacher-title"><div class="card-title-row"><div><p class="eyebrow">НАВЧАННЯ</p><h3 id="teacher-title">Мій викладач</h3></div><span class="icon-tile" aria-hidden="true">♪</span></div><div id="student-teacher" class="cabinet-data" aria-live="polite">Завантажуємо…</div></section>
-          <section class="dashboard-card dashboard-card-wide" aria-labelledby="history-title"><p class="eyebrow">ВАШ ШЛЯХ</p><h3 id="history-title">Історія уроків</h3><div id="student-history" class="cabinet-data" aria-live="polite">Завантажуємо…</div></section>
-        </div>
-        <section class="dashboard-card schedule-section" id="schedule" aria-labelledby="schedule-title">
-          <div class="card-title-row"><div><p class="eyebrow">ТИЖДЕНЬ</p><h2 id="schedule-title">Мій розклад</h2></div><span class="icon-tile" aria-hidden="true">♫</span></div>
-          <div class="schedule-toolbar"><button class="button button-light" id="schedule-prev" type="button" aria-label="Попередній тиждень">←</button><strong id="schedule-range" aria-live="polite"></strong><button class="button button-light" id="schedule-today" type="button">Сьогодні</button><button class="button button-light" id="schedule-next" type="button" aria-label="Наступний тиждень">→</button><button class="button button-light" id="schedule-refresh" type="button">Оновити</button></div>
-          <p class="status" id="schedule-status" role="status" aria-live="polite">Завантажуємо розклад…</p><button class="button button-light" id="schedule-retry" type="button" hidden>Спробувати ще раз</button>
-          <p class="empty-state" id="schedule-empty" hidden></p><div class="schedule-grid" id="schedule-grid" hidden></div>
-        </section>
-        <section class="dashboard-card chat-section" id="chat" aria-labelledby="chat-title">
-          <div class="card-title-row"><div><p class="eyebrow">СПІЛКУВАННЯ</p><h2 id="chat-title">Чат з адміністрацією <span class="chat-unread" id="chat-total-unread" hidden></span></h2></div><span class="icon-tile" aria-hidden="true">✉</span></div>
-          <p class="chat-status" id="chat-status" role="status" aria-live="polite">Завантажуємо чат…</p>
-          <button class="button button-light" id="chat-retry" type="button" hidden>Спробувати ще раз</button>
-          <div class="chat-layout" id="chat-layout" hidden>
-            <div class="chat-contacts" id="chat-contacts" aria-label="Адміністрація"></div>
-            <div class="chat-panel" id="chat-panel" hidden>
-              <div class="chat-panel-head"><button class="button button-light chat-back" id="chat-back" type="button" hidden>← До списку</button><h3 id="chat-peer"></h3></div>
-              <button class="button button-light chat-older" id="chat-older" type="button" hidden>Завантажити попередні</button>
-              <div class="chat-log" id="chat-log" role="log" aria-label="Повідомлення" aria-live="off"></div>
-              <button class="button button-light chat-new" id="chat-new" type="button" hidden>Нове повідомлення</button>
-              <form class="chat-compose" id="chat-form"><label for="chat-draft">Повідомлення</label><textarea id="chat-draft" rows="2" maxlength="4000" placeholder="Напишіть повідомлення…" required></textarea><button class="button" id="chat-send" type="submit">Надіслати</button></form>
-              <p class="chat-error" id="chat-error" role="alert" hidden></p>
-              <button class="button button-light" id="chat-retry-messages" type="button" hidden>Повторити завантаження</button>
-            </div>
-          </div>
-        </section>
-        <div class="cabinet-refresh"><button class="button button-light" id="student-refresh" type="button">Оновити дані</button></div>
-        <p class="status" id="cabinet-status" role="status" aria-live="polite"></p>
-        <footer class="cabinet-footer">НОНА Music School · <a href="../">На головну</a></footer>
-      </main>
-    </div>
-    <dialog class="admin-dialog schedule-dialog" id="schedule-details-dialog" aria-labelledby="schedule-details-title"><div class="admin-dialog-heading"><div><p class="eyebrow">РОЗКЛАД</p><h2 id="schedule-details-title">Деталі уроку</h2></div><button class="admin-dialog-close" id="schedule-details-close" type="button" aria-label="Закрити">×</button></div><div class="schedule-details" id="schedule-details"></div></dialog>
-    <noscript><p class="shell status is-error">Для входу до кабінету потрібно увімкнути JavaScript.</p></noscript>
+  <body>
+    <main>
+      <span class="wordmark">Н<span>О</span>НА<span class="brand-dot">.</span></span>
+      <h1>Особисті кабінети більше не працюють</h1>
+      <p>Щоб записатися на урок, уточнити розклад або залишок занять, зв’яжіться зі школою.</p>
+      <p><a href="tel:+380732152008">073 215 20 08</a> · <a href="https://t.me/nonamusicschool">Telegram</a></p>
+      <a class="button" href="/">На головну ↗</a>
+    </main>
   </body>
 </html>
