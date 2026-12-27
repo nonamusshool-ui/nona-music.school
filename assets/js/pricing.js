@@ -12,28 +12,45 @@
     if (updated === applied) return;
     applied = updated;
 
-    const rates = updated ? { standard: 350, family: 300 } : { standard: 290, family: 250 };
+    const totals = updated ? {
+      standard: { 1: 350, 2: 680, 4: 1320, 6: 1920, 8: 2480 },
+      family: { 1: 300, 2: 580, 4: 1120, 6: 1620, 8: 2080 },
+    } : {
+      standard: { 1: 290, 2: 570, 4: 1120, 6: 1650, 8: 2160 },
+      family: { 1: 250, 2: 480, 4: 940, 6: 1380, 8: 1800 },
+    };
+
     document.querySelector(".rate-notice").hidden = updated;
     document.querySelectorAll("[data-rate]").forEach(node => {
-      node.textContent = rates[node.dataset.rate];
+      node.textContent = totals[node.dataset.rate][1];
     });
     document.querySelectorAll("[data-lessons]").forEach(node => {
-      const rate = node.closest(".special-grid") ? rates.family : rates.standard;
-      const saving = rate * node.dataset.lessons - node.dataset.total;
-      node.textContent = `Економія ${saving} грн`;
+      const prices = node.closest(".special-grid") ? totals.family : totals.standard;
+      const count = Number(node.dataset.lessons);
+      const total = prices[count];
+      const card = node.closest("article");
+      card.querySelector("[data-total]").textContent = total;
+      card.querySelector("[data-unit]").textContent = total / count;
+      node.textContent = `Економія ${prices[1] * count - total} грн`;
     });
 
-    const single = document.querySelector('[data-package^="1 "]');
-    if (!single) return;
-    const label = `1 заняття — ${rates.standard} грн`;
-    single.dataset.package = label;
-    document.querySelector("#family-lesson-package").options[1].textContent =
-      `1 заняття — ${rates.family} грн`;
+    function label(previous, prices) {
+      const count = parseInt(previous, 10);
+      if (!prices[count]) return previous;
+      return `${count} ${count <= 4 ? "заняття" : "занять"} — ${prices[count]} грн`;
+    }
+
+    document.querySelectorAll("[data-package]").forEach(link => {
+      link.dataset.package = label(link.dataset.package, totals.standard);
+    });
+    document.querySelectorAll("#family-lesson-package option").forEach(option => {
+      option.textContent = label(option.textContent, totals.family);
+    });
 
     const field = document.querySelector('input[name="lesson_package"]');
-    if (field.value.startsWith("1 ")) {
-      field.value = label;
-      document.querySelector("#selected-package").textContent = label;
+    if (field && field.value !== label(field.value, totals.standard)) {
+      field.value = label(field.value, totals.standard);
+      document.querySelector("#selected-package").textContent = field.value;
     }
   }
 

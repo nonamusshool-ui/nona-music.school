@@ -6,7 +6,7 @@
   border-radius: 16px;
   line-height: 1.55;
 }
-[data-rate] { font-weight: inherit; }
+[data-rate], [data-total], [data-unit] { font-weight: inherit; }
 .package-card > p:not(.package-count) { margin-bottom: 8px; }
 .package-card small { color: var(--green); font-weight: 700; margin-bottom: 18px; }
 @media (max-width: 560px) {
